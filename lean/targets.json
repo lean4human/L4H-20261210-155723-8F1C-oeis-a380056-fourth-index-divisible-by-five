@@ -24,6 +24,30 @@
           "value": "该猜想询问指数生成函数为 $(e^x-1)\\sec(2x)$ 的数列中，下标为四的倍数的项是否满足统一的整除规律。"
         }
       },
+      "review": {
+        "boundary_cases": "The recurrence treats zero via the separate initial value. Its last summand uses that initial value. The even formula begins with half-index one, and the divisibility target first applies to index four.",
+        "correspondence": {
+          "conclusion": "For every natural number at least one, the number five divides the sequence value at four times that number, with the divisor on the left of the divisibility relation.",
+          "correspondence": "The coefficient identity for cosine times secant fixes the relevant secant numbers uniquely. The even coefficient formula then fixes every value used in the conjecture by taking the half-index to be twice the conjecture index.",
+          "definitions": "FORMULA (1) specifies the exponential generating function. FORMULA (3.b) supplies the even coefficients using the secant numbers of OEIS A000364. The frozen manuscript extracts their recurrence from the inverse of cosine.",
+          "hypotheses": "Lean quantifies over two natural-valued functions and assumes the secant initial value, the signed integer recurrence at positive indices and the even coefficient formula for positive half-indices.",
+          "reviewer": "site-review-IKI9Y58lwxHhbSWchkfKNixoCmK14THqYhPq68TaXKw",
+          "scope": "The target is the second COMMENTS conjecture in OEIS A380056. The first COMMENTS conjecture asserts a distinct modulo-four law for every positive index. Su proves both in Section 8, p. 6 of v1 and also derives the modulo-twenty classification.",
+          "source_statement": "Paul D. Hanna’s OEIS A380056, COMMENTS second conjecture, asks whether five divides the coefficient at index four times each positive integer."
+        },
+        "dependencies": "The frozen target uses Mathlib for natural numbers, integer coercions, binomial coefficients, finite sums and divisibility. The source correspondence uses the coefficient identities in OEIS A380056 and the referenced A000364 secant generating function.",
+        "domains": "Natural numbers index both sequences and hold their values. The signed recurrence is computed in the integers. The bound at least one is equivalent to a positive integer index in the source.",
+        "evidence": {
+          "audit_sha256": "57bc8c9ceab43e07b40e0d9c4806723b2a209237011d537fe1a6e98ecf7e20ce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "97e0db2d2dff3c801c76535e51c9457e8a0ee34fa1e2bab67f8f950d7f8c2c54"
+        },
+        "nonvacuity": "The natural-valued Euler secant numbers and the A380056 coefficients realize the premises on the indices used here. The initial value and monic recurrence determine the secant values, and the explicit even formula determines the queried coefficients.",
+        "preparer": "site-publication-7881a542d6e35e1ff5d8e9467e54656c0301a6ba",
+        "reviewer": "site-review-IKI9Y58lwxHhbSWchkfKNixoCmK14THqYhPq68TaXKw",
+        "source_sha256": "d754fd0f358065b7e2b455daac8ebde3db5a8304b79be57151d3a416236e28e2",
+        "target_digest": "e9cc5a4c58ea1fa64633cd849d3f9ceb039e4beb83982ec3bf747a52beac6325"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "7881a542d6e35e1ff5d8e9467e54656c0301a6ba",
         "sha256": "d754fd0f358065b7e2b455daac8ebde3db5a8304b79be57151d3a416236e28e2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e9cc5a4c58ea1fa64633cd849d3f9ceb039e4beb83982ec3bf747a52beac6325"
     }
   }

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The exponential minus one has constant coefficient zero. The even factor forces a positive even exponent in the first factor and the summation begins at one.",
+      "clause": "generating-function",
+      "conclusion": "The reduction determines the coefficient at index four times every positive integer, so it preserves the entire divisibility conclusion.",
+      "definitions": "The original coefficient of degree two times the half-index is the corresponding sequence value divided by its factorial. Formula (3.b) expresses the same coefficient after multiplying by that factorial.",
+      "dependencies": "The reduction uses FORMULA (1) and FORMULA (3.b) together. The equation in power series is represented in Lean through the even coefficients that the target reads.",
+      "hypotheses": "The even-part hypothesis uses precisely the binomial sum obtained from the product of the exponential minus one and the secant of twice the variable.",
+      "nonvacuity": "The original A380056 sequence satisfies its published even coefficient formula. The target reads coefficients at positive multiples of four.",
+      "quantifiers": "The generating function indexes coefficients by the positive integers. The Lean formula quantifies over every even index with positive half-index.",
+      "scope_and_credit": "The generating function and the even coefficient identity come from Hanna’s OEIS entry. The clause fixes the sequence for the divisibility query.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-index recurrence starts at one and leaves index zero to the separate equality.",
+      "clause": "secant-initial-value",
+      "conclusion": "The equality E 0 = 1 supplies the base value from which the recurrence determines the entire secant sequence.",
+      "definitions": "The zero-index secant number is its constant coefficient, since the zero factorial equals one.",
+      "dependencies": "The value follows from the secant definition and the constant coefficient of cosine times secant.",
+      "hypotheses": "The cosine and secant product has constant coefficient one and cosine has constant coefficient one, forcing E at zero to equal one.",
+      "nonvacuity": "The Euler secant numbers of A000364 have constant term one and realize the required base case.",
+      "quantifiers": "The index is fixed at zero for every candidate secant sequence quantified in the target.",
+      "scope_and_credit": "A000364 is the secant sequence referenced in Hanna’s FORMULA (3.b). This initial value concerns the definition of that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The j equal to r summand uses E at zero, and the lower endpoint uses E at r. The bounds keep natural subtraction within the original index range.",
+      "clause": "secant-recurrence",
+      "conclusion": "The equality to zero implicitly fixes E at r because the j equal to zero summand is E at r with coefficient one.",
+      "definitions": "Each coefficient combines the cosine sign, the binomial factor choosing two j from two r, and the secant number at r minus j. Integer casts allow alternating signs.",
+      "dependencies": "The recurrence uses integer sums and the cosine coefficients and depends on the initial value for uniqueness. The residue law appears only in the external conditional declaration.",
+      "hypotheses": "Multiplying the coefficient of degree two r in cosine times secant by its factorial gives this signed sum. At positive degrees the product has coefficient zero.",
+      "nonvacuity": "The secant coefficients satisfy the recurrence by the product identity. Starting from one, the equality at each r determines the next value uniquely.",
+      "quantifiers": "The recurrence is required for every positive natural r. Finset.range of r plus one ranges over j from zero through r inclusively.",
+      "scope_and_credit": "The recurrence expresses the secant definition used in the frozen manuscript. Applying the Trureturing theorem requires a positive-index secant residue lemma modulo five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper end k = m contributes the unit from E at zero, the binomial coefficient at its top index and the zeroth power of four. The lower end k = 1 omits the zero constant of the exponential minus one.",
+      "clause": "even-coefficients",
+      "conclusion": "Substituting twice any positive conjecture index for m yields the exact value a at four times that index.",
+      "definitions": "Nat.choose selects the even index 2k from 2m. The other factors are the secant number at m minus k and the power of four with that same exponent.",
+      "dependencies": "The combinatorial coefficient and power of four come from FORMULA (3.b). The formula depends on the secant values with indices bounded by m minus one.",
+      "hypotheses": "Lean places the published formula as an implication premise on a and E. The earlier premises fix the secant sequence used in the right-hand side.",
+      "nonvacuity": "Hanna’s published even coefficients realize this equality with the secant sequence, and the range contains at least one summand whenever m is positive.",
+      "quantifiers": "The Lean hypothesis quantifies over each natural m with 1 ≤ m and sums over k from one through m, as FORMULA (3.b) does after renaming its index.",
+      "scope_and_credit": "The formula is credited to the OEIS entry and the secant numbers to A000364. The odd coefficient formula (3.a) concerns indices outside the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first included case has n equal to one and uses index four. Index zero lies outside both the original statement and the Lean guard.",
+      "clause": "multiples-of-four",
+      "conclusion": "The asserted direction is 5 ∣ a (4 * n). This represents the affirmative form of Hanna’s second conjecture at all positive multiples of four.",
+      "definitions": "The term is the sequence value at natural index four times n. The divisibility relation has five as divisor and that value as dividend.",
+      "dependencies": "Only the positive even coefficient formula at m equal to twice n is needed to identify each term in the conclusion. The target imports Mathlib.",
+      "hypotheses": "The initial value, positive recurrence and even formula supply the coefficient values used by the conclusion for all permitted indices.",
+      "nonvacuity": "The domain of indices contains one and all larger natural numbers. The source sequence and the secant numbers provide instances of the premises.",
+      "quantifiers": "The source ranges over every integer at least one. This set of indices corresponds exactly to the natural numbers admitted by the Lean guard.",
+      "scope_and_credit": "Hanna poses the conjecture in COMMENTS. Su proves it in Section 8, p. 6 of v1. The Trureturing declaration proves the divisibility implication given the positive-index secant residue law modulo five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "97e0db2d2dff3c801c76535e51c9457e8a0ee34fa1e2bab67f8f950d7f8c2c54",
+  "repository": "lean4human/L4H-20261210-155723-8F1C-oeis-a380056-fourth-index-divisible-by-five",
+  "reviewer_operation": "site-review-IKI9Y58lwxHhbSWchkfKNixoCmK14THqYhPq68TaXKw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A380056 gives the generating function in FORMULA (1) and asks the divisibility question in the second COMMENTS conjecture. The five clauses account for the relevant exponential generating function coefficients, the secant initial value and signed recurrence, the positive even coefficient formula (3.b), and the divisibility conclusion at all positive multiples of four. The recurrence determines the secant numbers by induction. The even coefficient formula with half-index twice the conjecture index determines each value used in Lean. Section 8, p. 6 of Su’s v1 proves the same all-positive-index divisibility by Hurwitz convolution. The separate first COMMENTS conjecture concerns the modulo-four residue at every positive index.",
+  "source_digest": "d754fd0f358065b7e2b455daac8ebde3db5a8304b79be57151d3a416236e28e2",
+  "target_id": "proposition"
+}
