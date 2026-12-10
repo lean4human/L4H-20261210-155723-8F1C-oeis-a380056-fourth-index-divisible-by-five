@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155723-8F1C-oeis-a380056-fourth-index-divisible-by-five",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the integer sequence OEIS A380056 with exponential generating function\n$$\\sum_{n\\ge 1} a(n)\\frac{x^n}{n!}=\\frac{e^x-1}{\\cos(2x)}.$$\nPaul D. Hanna conjectured that\n$$5\\mid a(4n)\\qquad\\text{for every integer }n\\ge 1.$$",
+          "title": "Hanna’s divisibility-by-five conjecture at multiples of four in OEIS A380056",
+          "value": "The conjecture asks for a uniform divisibility law on every fourth term of the sequence with exponential generating function $(e^x-1)\\sec(2x)$."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 是 OEIS A380056 的整数数列，其指数生成函数为\n$$\\sum_{n\\ge 1} a(n)\\frac{x^n}{n!}=\\frac{e^x-1}{\\cos(2x)}.$$\nPaul D. Hanna 猜想，对每个正整数 $n$ 都有\n$$\\forall n\\ge 1,\\qquad 5\\mid a(4n).$$",
+          "title": "Hanna 关于 OEIS A380056 中下标为四的倍数的项被五整除的猜想",
+          "value": "该猜想询问指数生成函数为 $(e^x-1)\\sec(2x)$ 的数列中，下标为四的倍数的项是否满足统一的整除规律。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A380056, COMMENTS, second conjecture. “Conjecture: a(4*n) is divisible by 5 for n >= 1.” The generating function and even-term sum are in FORMULA (1) and (3.b). AUTHOR records 28 January 2025.",
+        "path": "README.md",
+        "prior_credit": "Hanna’s OEIS entry supplies the generating function and even-term formula. Su’s 4 November 2026 OEIS comment states a stronger modulo-20 congruence. Trureturing proves the divisibility implication from the even-term formula and an explicit modulo-five residue law for the Euler secant numbers.",
+        "revision": "7881a542d6e35e1ff5d8e9467e54656c0301a6ba",
+        "sha256": "d754fd0f358065b7e2b455daac8ebde3db5a8304b79be57151d3a416236e28e2"
+      },
+      "state": "preparing",
+      "target_digest": "e9cc5a4c58ea1fa64633cd849d3f9ceb039e4beb83982ec3bf747a52beac6325"
+    }
+  }
 }
