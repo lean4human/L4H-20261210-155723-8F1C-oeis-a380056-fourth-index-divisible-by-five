@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ be the integer sequence OEIS A380056 with exponential generating function\n$$\\sum_{n\\ge 1} a(n)\\frac{x^n}{n!}=\\frac{e^x-1}{\\cos(2x)}.$$",
+      "id": "generating-function",
+      "lean_fragment": "    (∀ m : ℕ, 1 ≤ m →\n      a (2 * m) = ∑ k ∈ Finset.Icc 1 m,\n        (2 * m).choose (2 * k) * E (m - k) * 4 ^ (m - k)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target uses the even terms in FORMULA (3.b). Let $E(r)$ be the Euler secant numbers (OEIS A000364), defined by $\\sec(x)=\\sum_{r\\ge 0} E(r)x^{2r}/(2r)!$. The equality $\\cos(x)\\sec(x)=1$ gives $E(0)=1$ and",
+      "id": "secant-initial-value",
+      "lean_fragment": "    E 0 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target uses the even terms in FORMULA (3.b). Let $E(r)$ be the Euler secant numbers (OEIS A000364), defined by $\\sec(x)=\\sum_{r\\ge 0} E(r)x^{2r}/(2r)!$. The equality $\\cos(x)\\sec(x)=1$ gives $E(0)=1$ and\n$$\\sum_{j=0}^{r}(-1)^j\\binom{2r}{2j}E(r-j)=0 \\qquad (r\\ge 1).$$\nThe recurrence specifies each positive-index value because the term with $j=0$ is $E(r)$. The even terms of $a$ are given by",
+      "id": "secant-recurrence",
+      "lean_fragment": "    (∀ r : ℕ, 0 < r →\n      (∑ j ∈ Finset.range (r + 1),\n        (-1 : ℤ) ^ j * ((2 * r).choose (2 * j) : ℤ) * (E (r - j) : ℤ)) = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrence specifies each positive-index value because the term with $j=0$ is $E(r)$. The even terms of $a$ are given by\n$$a(2m)=\\sum_{k=1}^{m}\\binom{2m}{2k}E(m-k)\\,4^{m-k}\\qquad (m\\ge 1).$$\nOnly these even terms enter the conjecture.",
+      "id": "even-coefficients",
+      "lean_fragment": "    (∀ m : ℕ, 1 ≤ m →\n      a (2 * m) = ∑ k ∈ Finset.Icc 1 m,\n        (2 * m).choose (2 * k) * E (m - k) * 4 ^ (m - k)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that\n$$5\\mid a(4n)\\qquad\\text{for every integer }n\\ge 1.$$",
+      "id": "multiples-of-four",
+      "lean_fragment": "    ∀ n : ℕ, 1 ≤ n → 5 ∣ a (4 * n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7881a542d6e35e1ff5d8e9467e54656c0301a6ba",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition characterizes the secant numbers by the signed recurrence and uses the published even coefficient formula to specify the coefficient at every positive multiple of four.",
+      "credit": "Paul D. Hanna posed this conjecture in OEIS A380056 in 2025. Lien-Hung Su proved it for all positive indices in Section 8 of Shifted Gauss Congruences and Euler–Witt Integrality, v1. Trureturing formalized the divisibility implication from the even coefficient formula, the secant initial value and a positive-index residue law.",
+      "motivation": "Hanna’s second conjecture for OEIS A380056 asks whether every positive index divisible by four has a coefficient divisible by five.",
+      "statement": "Let $a(n)$ be the integer sequence OEIS A380056 with exponential generating function\n$$\\sum_{n\\ge 1} a(n)\\frac{x^n}{n!}=\\frac{e^x-1}{\\cos(2x)}.$$\nPaul D. Hanna conjectured that\n$$5\\mid a(4n)\\qquad\\text{for every integer }n\\ge 1.$$",
+      "title": "Hanna’s divisibility-by-five conjecture at multiples of four in OEIS A380056"
+    },
+    "zh": {
+      "contribution": "Lean 用有符号递推刻画正割数，并用原条目的偶数项公式确定所有正四倍数下标对应的项。",
+      "credit": "Paul D. Hanna 于 2025 年在 OEIS A380056 提出这条猜想。Lien-Hung Su 在《Shifted Gauss Congruences and Euler–Witt Integrality》v1 第 8 节给出覆盖全部正下标的书面证明。Trureturing 从偶数项公式、正割数初值和正下标模五余数律形式化了整除推论。",
+      "motivation": "Hanna 在 OEIS A380056 的第二条猜想询问，每个正四倍数下标对应的项是否都能被五整除。",
+      "statement": "设 $a(n)$ 是 OEIS A380056 的整数数列，其指数生成函数为\n$$\\sum_{n\\ge 1} a(n)\\frac{x^n}{n!}=\\frac{e^x-1}{\\cos(2x)}.$$\nPaul D. Hanna 猜想，对每个正整数 $n$ 都有\n$$\\forall n\\ge 1,\\qquad 5\\mid a(4n).$$",
+      "title": "Hanna 关于 OEIS A380056 中下标为四的倍数的项被五整除的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-155723-8F1C-oeis-a380056-fourth-index-divisible-by-five",
+  "review_scope": {
+    "boundary_cases": "The recurrence treats zero via the separate initial value. Its last summand uses that initial value. The even formula begins with half-index one, and the divisibility target first applies to index four.",
+    "correspondence": {
+      "conclusion": "For every natural number at least one, the number five divides the sequence value at four times that number, with the divisor on the left of the divisibility relation.",
+      "correspondence": "The coefficient identity for cosine times secant fixes the relevant secant numbers uniquely. The even coefficient formula then fixes every value used in the conjecture by taking the half-index to be twice the conjecture index.",
+      "definitions": "FORMULA (1) specifies the exponential generating function. FORMULA (3.b) supplies the even coefficients using the secant numbers of OEIS A000364. The frozen manuscript extracts their recurrence from the inverse of cosine.",
+      "hypotheses": "Lean quantifies over two natural-valued functions and assumes the secant initial value, the signed integer recurrence at positive indices and the even coefficient formula for positive half-indices.",
+      "reviewer": "site-review-IKI9Y58lwxHhbSWchkfKNixoCmK14THqYhPq68TaXKw",
+      "scope": "The target is the second COMMENTS conjecture in OEIS A380056. The first COMMENTS conjecture asserts a distinct modulo-four law for every positive index. Su proves both in Section 8, p. 6 of v1 and also derives the modulo-twenty classification.",
+      "source_statement": "Paul D. Hanna’s OEIS A380056, COMMENTS second conjecture, asks whether five divides the coefficient at index four times each positive integer."
+    },
+    "dependencies": "The frozen target uses Mathlib for natural numbers, integer coercions, binomial coefficients, finite sums and divisibility. The source correspondence uses the coefficient identities in OEIS A380056 and the referenced A000364 secant generating function.",
+    "domains": "Natural numbers index both sequences and hold their values. The signed recurrence is computed in the integers. The bound at least one is equivalent to a positive integer index in the source.",
+    "nonvacuity": "The natural-valued Euler secant numbers and the A380056 coefficients realize the premises on the indices used here. The initial value and monic recurrence determine the secant values, and the explicit even formula determines the queried coefficients.",
+    "preparer": "site-publication-7881a542d6e35e1ff5d8e9467e54656c0301a6ba",
+    "reviewer": "site-review-IKI9Y58lwxHhbSWchkfKNixoCmK14THqYhPq68TaXKw",
+    "source_sha256": "d754fd0f358065b7e2b455daac8ebde3db5a8304b79be57151d3a416236e28e2",
+    "target_digest": "e9cc5a4c58ea1fa64633cd849d3f9ceb039e4beb83982ec3bf747a52beac6325"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A380056, COMMENTS, second conjecture. “Conjecture: a(4*n) is divisible by 5 for n >= 1.” The generating function and even-term sum are in FORMULA (1) and (3.b). AUTHOR records 28 January 2025.",
+    "path": "README.md",
+    "prior_credit": "Hanna’s OEIS entry supplies the generating function and even-term formula. Su’s 4 November 2026 OEIS comment states a stronger modulo-20 congruence. Trureturing proves the divisibility implication from the even-term formula and an explicit modulo-five residue law for the Euler secant numbers.",
+    "revision": "7881a542d6e35e1ff5d8e9467e54656c0301a6ba",
+    "sha256": "d754fd0f358065b7e2b455daac8ebde3db5a8304b79be57151d3a416236e28e2"
+  },
+  "source_digest": "d754fd0f358065b7e2b455daac8ebde3db5a8304b79be57151d3a416236e28e2",
+  "sources": {
+    "README.md": {
+      "sha256": "d754fd0f358065b7e2b455daac8ebde3db5a8304b79be57151d3a416236e28e2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ a E : ℕ → ℕ,\n    E 0 = 1 →\n    (∀ r : ℕ, 0 < r →\n      (∑ j ∈ Finset.range (r + 1),\n        (-1 : ℤ) ^ j * ((2 * r).choose (2 * j) : ℤ) * (E (r - j) : ℤ)) = 0) →\n    (∀ m : ℕ, 1 ≤ m →\n      a (2 * m) = ∑ k ∈ Finset.Icc 1 m,\n        (2 * m).choose (2 * k) * E (m - k) * 4 ^ (m - k)) →\n    ∀ n : ℕ, 1 ≤ n → 5 ∣ a (4 * n)\n",
+    "state": "preparing",
+    "target_digest": "e9cc5a4c58ea1fa64633cd849d3f9ceb039e4beb83982ec3bf747a52beac6325"
+  },
+  "target_id": "proposition"
+}
